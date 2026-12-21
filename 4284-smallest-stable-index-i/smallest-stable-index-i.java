@@ -1,19 +1,19 @@
-class Solution {
-    static int[] suf = new int[100];
+public class Solution {
     public int firstStableIndex(int[] nums, int k) {
         int n = nums.length;
-        suf[n - 1] = nums[n - 1];
-
-        for (int i = n - 2; i >= 0; i--)
-            suf[i] = Math.min(suf[i + 1], nums[i]);
-
-        int maxSoFar = 0;
         for (int i = 0; i < n; i++) {
-            maxSoFar = Math.max(maxSoFar, nums[i]);
-            if (maxSoFar <= k + suf[i])
+            int maxValue = nums[i];
+            int minValue = nums[i];
+            for (int j = 0; j < i; j++) {
+                maxValue = Math.max(maxValue, nums[j]);
+            }
+            for (int j = i + 1; j < n; j++) {
+                minValue = Math.min(minValue, nums[j]);
+            }
+            if (maxValue - minValue <= k) {
                 return i;
+            }
         }
-
         return -1;
     }
 }
